@@ -12,8 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.0
+      - run: unzip -o secus-dura-mod-1.0.3-source.zip
       - run: gradle build --no-daemon
+        working-directory: secus-dura-mod
       - uses: actions/upload-artifact@v4
         with:
           name: secus-dura-mod-jar
-          path: build/libs/*.jar
+          path: secus-dura-mod/build/libs/*.jar
