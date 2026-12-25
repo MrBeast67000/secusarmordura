@@ -1,0 +1,21 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o *.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.0
+      - run: gradle build --no-daemon
+        working-directory: secus-dura-mod
+      - uses: actions/upload-artifact@v4
+        with:
+          name: secus-dura-mod-jar
+          path: secus-dura-mod/build/libs/secus-dura-mod-1.0.0.jar
